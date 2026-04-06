@@ -1,0 +1,137 @@
+============================================================
+  COPPER SUPPLY/DEMAND BALANCE SHEET
+  Run: 2026-03-29 20:58
+============================================================
+
+============================================================
+  Step 1: Fetch Data Sources
+============================================================
+
+
+── Fetching Data Sources ──
+
+  [WARN] No FRED API key, using fallback for INDPRO
+  [WARN] No FRED API key, using fallback for HOUST
+  [WARN] No FRED API key, using fallback for TOTALSA
+  [WARN] No FRED API key, using fallback for MPMICNMA669S
+  [WARN] No FRED API key, using fallback for DGS10
+  [WARN] No FRED API key, using fallback for DTWEXBGS
+  [WARN] No FRED API key, using fallback for T10Y2Y
+  [WARN] No FRED API key, using fallback for DCOILWTICO
+  [WARN] No FRED API key, using fallback for CPIAUCSL
+  [cache] Copper price: 2073 rows
+  [cache] Inventory proxies: 2070 rows
+  [data] Mine production: 29 quarters
+  [data] Refined production: 29 quarters
+  [data] Demand: 29 quarters
+  [data] Exchange inventories: 87 months
+  [data] TC/RC benchmark: 8 years
+  [data] China trade: 87 months
+
+  Total sources loaded: 9
+
+============================================================
+  Step 2: Merge & Align Data
+============================================================
+
+
+── Merging Data (2018-01 to 2026-03) ──
+
+  Copper price: 99 months
+  Mine production: 99 months (interpolated)
+  Refined production: 99 months
+  Demand: 99 months
+  Inventories: 99 months
+  China trade: 99 months
+
+  Merged DataFrame: 99 months x 9 columns
+
+============================================================
+  Step 3: Build Industry Chain Model
+============================================================
+
+
+── Building Industry Chain ──
+
+  Mine supply: avg 1724 kt/month (20691 kt/year)
+  Concentrate: avg 1414 kt/month
+  SX-EW: avg 310 kt/month (18% of mine)
+  Smelter output: avg 1371 kt/month
+  Smelter utilization: avg 84.1%
+  Scrap supply: avg 348 kt/month
+  Total refined supply: avg 2030 kt/month (24356 kt/year)
+
+============================================================
+  Step 4: Compute Sector Demand
+============================================================
+
+  Demand by sector (last 12M avg, kt/month):
+    electrical_grid          : 701 kt/month (8418 kt/year)
+    construction             : 634 kt/month (7603 kt/year)
+    transport                : 272 kt/month (3258 kt/year)
+    consumer_goods           : 249 kt/month (2987 kt/year)
+    industrial_machinery     : 249 kt/month (2987 kt/year)
+    other                    : 158 kt/month (1901 kt/year)
+    TOTAL                    : 2263 kt/month (27154 kt/year)
+
+============================================================
+  Step 5: Build S/D Balance Sheet
+============================================================
+
+
+── Balance Sheet Summary ──
+
+  Last 12 months avg:
+    Supply:  2113 kt/month (25360 kt/year)
+    Demand:  2263 kt/month (27154 kt/year)
+    Balance: -150 kt/month (DEFICIT)
+    Visible stocks: 432 kt
+    Smelter util:   86.7%
+
+  Balance-Price correlation: -0.834 (expected negative)
+
+============================================================
+  Step 6: Annual Balance Table
+============================================================
+
+                      2018-12-31  2019-12-31  2020-12-31  2021-12-31  2022-12-31  2023-12-31  2024-12-31  2025-12-31  2026-12-31
+Mine Supply               19,986      19,921      19,243      20,455      20,937      21,442      21,882      21,470       5,368
+Concentrate               16,388      16,335      15,780      16,773      17,168      17,583      17,943      17,605       4,401
+SX-EW                      3,597       3,586       3,464       3,682       3,769       3,860       3,939       3,865         966
+Smelter Output            15,897      15,845      15,306      16,270      16,653      17,055      17,405      17,077       4,269
+Scrap                      3,942       3,936       3,999       4,432       4,237       4,155       4,233       4,355       1,140
+Total Supply              23,436      23,367      22,769      24,384      24,659      25,070      25,576      25,297       6,376
+Total Demand              24,846      25,164      25,483      25,801      26,119      26,438      26,756      27,074       6,818
+Balance (S-D)             -1,410      -1,797      -2,714      -1,417      -1,460      -1,368      -1,180      -1,778        -443
+Visible Stocks (avg)         336         320         291         185         162         274         434         435         432
+Cu Price ($/t avg)         6,450       6,002       6,172       9,354       8,834       8,505       9,295      10,617      12,781
+TC ($/t avg)                  82          79          64          60          67          84          75          30          21
+
+============================================================
+  Step 7: Generate Visualizations
+============================================================
+
+
+── Generating S/D Charts ──
+
+  [plot] Saved C:\Users\sunAr\Documents\sunArise\quant\commodity\energy\data\reports\sd_supply_demand.png
+  [plot] Saved C:\Users\sunAr\Documents\sunArise\quant\commodity\energy\data\reports\sd_balance_vs_price.png
+  [plot] Saved C:\Users\sunAr\Documents\sunArise\quant\commodity\energy\data\reports\sd_inventory_validation.png
+  [plot] Saved C:\Users\sunAr\Documents\sunArise\quant\commodity\energy\data\reports\sd_china_trade.png
+  [plot] Saved C:\Users\sunAr\Documents\sunArise\quant\commodity\energy\data\reports\sd_tcrc_utilization.png
+  [plot] Saved C:\Users\sunAr\Documents\sunArise\quant\commodity\energy\data\reports\sd_industry_chain_flow.png
+
+  All S/D charts saved to C:\Users\sunAr\Documents\sunArise\quant\commodity\energy\data\reports/
+
+============================================================
+  Step 8: Export
+============================================================
+
+  Saved monthly balance sheet to C:\Users\sunAr\Documents\sunArise\quant\commodity\energy\data\reports\monthly_balance_sheet.csv
+  Saved annual table to C:\Users\sunAr\Documents\sunArise\quant\commodity\energy\data\reports\annual_balance_table.csv
+  Saved demand by sector to C:\Users\sunAr\Documents\sunArise\quant\commodity\energy\data\reports\demand_by_sector.csv
+
+============================================================
+  Pipeline complete in 4.6s
+  All outputs in: C:\Users\sunAr\Documents\sunArise\quant\commodity\energy\data\reports/
+============================================================

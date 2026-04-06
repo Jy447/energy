@@ -1,0 +1,10 @@
+port,smelter,flow_kt,cost_per_t,total_cost_M
+Antofagasta (Chile),Tongling (China),870.0,45,39.15
+Antofagasta (Chile),Chuquicamata (Chile),330.0,10,3.3
+Callao (Peru),Tongling (China),80.0,50,4.0
+Callao (Peru),Saganoseki (Japan),420.0,42,17.64
+Port Hedland (Australia),Tongling (China),450.0,20,9.0
+Port Hedland (Australia),Gresik (Indonesia),50.0,15,0.75
+Durban (South Africa),Hamburg (Germany),160.0,30,4.8
+Durban (South Africa),Gresik (Indonesia),230.0,40,9.2
+New Orleans (USA),Hamburg (Germany),220.0,32,7.04

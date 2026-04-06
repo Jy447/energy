@@ -1,0 +1,108 @@
+============================================================
+  COPPER MINE REAL OPTIONS VALUATION
+  Mine: 100 kt/year, 15 year life
+  Spot: $9,500/t | AISC: $6,300/t | Vol: 22%
+  Shutdown: $50M | Restart: $80M
+  Discount rate: 10% | Paths: 10,000
+  Run: 2026-03-29 21:08
+============================================================
+
+============================================================
+  Step 1: Simulate Price & Cost Paths
+============================================================
+
+  Paths: 10,000 x 180 steps (15 years)
+  Price range: $1,716 - $53,695
+  Mean terminal price: $9,055
+  Cost range: $3,512 - $8,992
+
+============================================================
+  Step 2: Run Valuations (NPV, Simple Option, LSMC)
+============================================================
+
+
+── Running Valuations ──
+
+  Static NPV:     $1,309M  ($873/t reserves)
+  Simple Option:  $1,884M  (+43.9% vs NPV)
+  LSMC Option:    $1,848M  (+41.2% vs NPV)
+
+  Optionality premium (LSMC): $539M (41.2%)
+  Prob of negative NPV (static): 10.4%
+  Prob of negative NPV (LSMC):   0.0%
+
+============================================================
+  Step 3: Valuation Summary
+============================================================
+
+  Method                 Value ($M)   $/t Reserves    Premium  Premium %
+  ------------------------------------------------------------------
+  static_npv           $     1,309M  $         873  $       0M       0.0%
+  simple_option        $     1,884M  $       1,256  $     575M      43.9%
+  lsmc                 $     1,848M  $       1,232  $     539M      41.2%
+
+  Key Takeaway:
+  The real option value is $539M (41.2%) above static NPV.
+  This represents the value of management flexibility to shut/restart.
+
+============================================================
+  Step 4: Sensitivity Analysis
+============================================================
+
+
+── Sensitivity: Volatility ──
+  Vol=10%: NPV=$1,471M, LSMC=$1,953M, Premium=+481M
+  Vol=15%: NPV=$1,430M, LSMC=$1,922M, Premium=+492M
+  Vol=20%: NPV=$1,365M, LSMC=$1,886M, Premium=+521M
+  Vol=25%: NPV=$1,278M, LSMC=$1,852M, Premium=+574M
+  Vol=30%: NPV=$1,174M, LSMC=$1,827M, Premium=+652M
+  Vol=35%: NPV=$1,056M, LSMC=$1,810M, Premium=+755M
+  Vol=40%: NPV=$924M, LSMC=$1,799M, Premium=+875M
+
+── Sensitivity: Spot Price ──
+  Spot=$5,000: NPV=$-1,273M, LSMC=$9M, Premium=+1,282M
+  Spot=$6,000: NPV=$-625M, LSMC=$278M, Premium=+903M
+  Spot=$7,000: NPV=$-23M, LSMC=$671M, Premium=+694M
+  Spot=$8,000: NPV=$537M, LSMC=$1,133M, Premium=+595M
+  Spot=$9,000: NPV=$1,071M, LSMC=$1,622M, Premium=+551M
+  Spot=$10,000: NPV=$1,591M, LSMC=$2,123M, Premium=+532M
+  Spot=$11,000: NPV=$2,102M, LSMC=$2,628M, Premium=+527M
+  Spot=$12,000: NPV=$2,607M, LSMC=$3,136M, Premium=+529M
+  Spot=$13,000: NPV=$3,110M, LSMC=$3,645M, Premium=+535M
+  Spot=$14,000: NPV=$3,611M, LSMC=$4,155M, Premium=+544M
+  Spot=$15,000: NPV=$4,110M, LSMC=$4,665M, Premium=+555M
+
+── Sensitivity: Switching Costs ──
+  Cost x0.2: LSMC=$1,880M, Premium=+547M
+  Cost x0.5: LSMC=$1,876M, Premium=+543M
+  Cost x0.8: LSMC=$1,873M, Premium=+541M
+  Cost x1.0: LSMC=$1,872M, Premium=+539M
+  Cost x1.5: LSMC=$1,870M, Premium=+537M
+  Cost x2.0: LSMC=$1,869M, Premium=+537M
+  Cost x3.0: LSMC=$1,869M, Premium=+537M
+
+============================================================
+  Step 5: Generate Visualizations
+============================================================
+
+
+── Generating Real Options Charts ──
+
+  [plot] Saved C:\Users\sunAr\Documents\sunArise\quant\commodity\energy\data\reports\ro_price_paths.png
+  [plot] Saved C:\Users\sunAr\Documents\sunArise\quant\commodity\energy\data\reports\ro_valuation_comparison.png
+  [plot] Saved C:\Users\sunAr\Documents\sunArise\quant\commodity\energy\data\reports\ro_annual_cashflows.png
+  [plot] Saved C:\Users\sunAr\Documents\sunArise\quant\commodity\energy\data\reports\ro_sensitivity.png
+  All charts saved to C:\Users\sunAr\Documents\sunArise\quant\commodity\energy\data\reports/
+
+============================================================
+  Step 6: Export
+============================================================
+
+  Saved C:\Users\sunAr\Documents\sunArise\quant\commodity\energy\data\reports\ro_valuation_summary.csv
+  Saved C:\Users\sunAr\Documents\sunArise\quant\commodity\energy\data\reports\ro_sensitivity_volatility.csv
+  Saved C:\Users\sunAr\Documents\sunArise\quant\commodity\energy\data\reports\ro_sensitivity_spot_price.csv
+  Saved C:\Users\sunAr\Documents\sunArise\quant\commodity\energy\data\reports\ro_sensitivity_switching_costs.csv
+
+============================================================
+  Pipeline complete in 4.7s
+============================================================

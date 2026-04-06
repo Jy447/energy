@@ -1,0 +1,73 @@
+============================================================
+  COPPER PRODUCER HEDGE BOOK SIMULATOR
+  Producer: 100 kt/year copper mine
+  AISC: $5,500/tonne
+  Run: 2026-03-29 20:48
+============================================================
+
+============================================================
+  Step 1: Fetch Copper Price History & Build Forward Curve
+============================================================
+
+  [fetch] Downloading HG=F history (5y)...
+  [cache] Saved 1260 rows to C:\Users\sunAr\Documents\sunArise\quant\commodity\energy\data\cache\copper_price_HGF_5y_d02b13ca.parquet
+  Price history: 2021-03-29 to 2026-03-29
+  Latest close: $5.4310/lb = $11,973/tonne
+
+  Forward curve (contango):
+  Spot:    $11,973/t
+  3M fwd:  $12,048/t
+  12M fwd: $12,276/t
+  Carry:   2.53% annualized
+  Implied convenience yield: 2.00%
+
+============================================================
+  Step 2: Build Hedge Strategies
+============================================================
+
+
+  [FUTURES]
+  Positions: 12
+  Total hedged: 55,000 tonnes
+  Hedge ratio: 55.0%
+  Total premium: $0
+
+  [PUT]
+  Positions: 12
+  Total hedged: 60,000 tonnes
+  Hedge ratio: 60.0%
+  Total premium: $16,235,696
+
+  [COLLAR]
+  Positions: 12
+  Total hedged: 60,000 tonnes
+  Hedge ratio: 60.0%
+  Total premium: $0
+
+  [ROLLING]
+  Positions: 10
+  Total hedged: 50,000 tonnes
+  Hedge ratio: 50.0%
+  Total premium: $0
+
+============================================================
+  Step 3: Daily Mark-to-Market
+============================================================
+
+  [futures] Avg effective price: $31,300/t  | Margin range: $25,800 to $25,800/t
+  [put] Avg effective price: $18,322/t  | Margin range: $12,822 to $12,822/t
+  [collar] Avg effective price: $24,429/t  | Margin range: $18,929 to $18,929/t
+  [rolling] Avg effective price: $35,758/t  | Margin range: $30,258 to $30,258/t
+
+  Strategy Comparison:
+          avg_effective_price  min_effective_price  max_effective_price  effective_price_vol  total_hedge_pnl    avg_margin    min_margin  margin_at_risk_5pct
+strategy                                                                                                                                                      
+futures          31299.818189         31299.818189         31299.818189                  NaN     7.669257e+06  25799.818189  25799.818189         25799.818189
+put              18321.843627         18321.843627         18321.843627                  NaN     2.519267e+06  12821.843627  12821.843627         12821.843627
+collar           24429.461571         24429.461571         24429.461571                  NaN     4.942925e+06  18929.461571  18929.461571         18929.461571
+rolling          35758.267826         35758.267826         35758.267826                  NaN     9.438483e+06  30258.267826  30258.267826         30258.267826
+
+============================================================
+  Step 4: Hedge Effectiveness Testing (IFRS 9)
+============================================================
+

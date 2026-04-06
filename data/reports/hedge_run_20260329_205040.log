@@ -1,0 +1,252 @@
+============================================================
+  COPPER PRODUCER HEDGE BOOK SIMULATOR
+  Producer: 100 kt/year copper mine
+  AISC: $5,500/tonne
+  Run: 2026-03-29 20:50
+============================================================
+
+============================================================
+  Step 1: Fetch Copper Price History & Build Forward Curve
+============================================================
+
+  [cache] Loaded 1260 rows from C:\Users\sunAr\Documents\sunArise\quant\commodity\energy\data\cache\copper_price_HGF_5y_d02b13ca.parquet (age: -4.0h)
+  Price history: 2021-03-29 to 2026-03-29
+  Latest close: $5.4310/lb = $11,973/tonne
+
+  Forward curve (contango):
+  Spot:    $11,973/t
+  3M fwd:  $12,048/t
+  12M fwd: $12,276/t
+  Carry:   2.53% annualized
+  Implied convenience yield: 2.00%
+
+============================================================
+  Step 2: Build Hedge Strategies
+============================================================
+
+
+  [FUTURES]
+  Positions: 12
+  Total hedged: 55,000 tonnes
+  Hedge ratio: 55.0%
+  Total premium: $0
+
+  [PUT]
+  Positions: 12
+  Total hedged: 60,000 tonnes
+  Hedge ratio: 60.0%
+  Total premium: $16,235,696
+
+  [COLLAR]
+  Positions: 12
+  Total hedged: 60,000 tonnes
+  Hedge ratio: 60.0%
+  Total premium: $0
+
+  [ROLLING]
+  Positions: 10
+  Total hedged: 50,000 tonnes
+  Hedge ratio: 50.0%
+  Total premium: $0
+
+============================================================
+  Step 3: Daily Mark-to-Market
+============================================================
+
+  [futures] Avg effective price: $12,582/t  | Margin range: $6,020 to $8,865/t
+  [put] Avg effective price: $11,556/t  | Margin range: $4,887 to $8,074/t
+  [collar] Avg effective price: $11,802/t  | Margin range: $5,155 to $8,294/t
+  [rolling] Avg effective price: $12,392/t  | Margin range: $6,226 to $8,340/t
+
+  Strategy Comparison:
+          avg_effective_price  min_effective_price  max_effective_price  effective_price_vol  total_hedge_pnl   avg_margin   min_margin  margin_at_risk_5pct
+strategy                                                                                                                                                    
+futures          12582.092478         11519.723439         14364.885524           701.695417     4.841433e+07  7082.092478  6019.723439          6142.731163
+put              11556.072318         10386.753654         13573.848269           835.808869    -2.463650e+06  6056.072318  4886.753654          4995.008092
+collar           11801.994507         10654.786174         13793.896158           826.812185     1.379134e+07  6301.994507  5154.786174          5263.037704
+rolling          12392.417892         11726.097788         13839.887299           500.972168     2.198831e+07  6892.417892  6226.097788          6280.221186
+
+============================================================
+  Step 4: Hedge Effectiveness Testing (IFRS 9)
+============================================================
+
+============================================================
+  HEDGE EFFECTIVENESS REPORT — futures
+============================================================
+
+  [FAIL] DOLLAR OFFSET TEST
+  ────────────────────────────────────────
+  Ratio:       25.2818
+  Threshold:   [0.80, 1.25]
+  Observations: 251
+
+  [FAIL] REGRESSION TEST
+  ────────────────────────────────────────
+  R-squared:   0.7776  (min: 0.80)
+  Slope:       68.2485  |slope|=68.2485
+  Slope range: [0.80, 1.25]
+  F-stat:      870.83  (p=0.0000)
+  Intercept:   61550.81
+  Observations: 251
+
+  OVERALL: NOT EFFECTIVE
+  Qualifies for hedge accounting: No
+============================================================
+============================================================
+  HEDGE EFFECTIVENESS REPORT — put
+============================================================
+
+  [FAIL] DOLLAR OFFSET TEST
+  ────────────────────────────────────────
+  Ratio:       60.4038
+  Threshold:   [0.80, 1.25]
+  Observations: 251
+
+  [FAIL] REGRESSION TEST
+  ────────────────────────────────────────
+  R-squared:   0.6196  (min: 0.80)
+  Slope:       39.3292  |slope|=39.3292
+  Slope range: [0.80, 1.25]
+  F-stat:      405.55  (p=0.0000)
+  Intercept:   -30189.88
+  Observations: 251
+
+  OVERALL: NOT EFFECTIVE
+  Qualifies for hedge accounting: No
+============================================================
+============================================================
+  HEDGE EFFECTIVENESS REPORT — collar
+============================================================
+
+  [FAIL] DOLLAR OFFSET TEST
+  ────────────────────────────────────────
+  Ratio:       44.7791
+  Threshold:   [0.80, 1.25]
+  Observations: 251
+
+  [FAIL] REGRESSION TEST
+  ────────────────────────────────────────
+  R-squared:   0.6900  (min: 0.80)
+  Slope:       46.1481  |slope|=46.1481
+  Slope range: [0.80, 1.25]
+  F-stat:      554.14  (p=0.0000)
+  Intercept:   1961.14
+  Observations: 251
+
+  OVERALL: NOT EFFECTIVE
+  Qualifies for hedge accounting: No
+============================================================
+============================================================
+  HEDGE EFFECTIVENESS REPORT — rolling
+============================================================
+
+  [FAIL] DOLLAR OFFSET TEST
+  ────────────────────────────────────────
+  Ratio:       91.0970
+  Threshold:   [0.80, 1.25]
+  Observations: 251
+
+  [FAIL] REGRESSION TEST
+  ────────────────────────────────────────
+  R-squared:   0.8495  (min: 0.80)
+  Slope:       84.8807  |slope|=84.8807
+  Slope range: [0.80, 1.25]
+  F-stat:      1405.20  (p=0.0000)
+  Intercept:   -8905.04
+  Observations: 251
+
+  OVERALL: NOT EFFECTIVE
+  Qualifies for hedge accounting: No
+============================================================
+
+============================================================
+  Step 5: Scenario Analysis (6 Scenarios x 4 Strategies)
+============================================================
+
+
+  Effective Price by Scenario ($/tonne):
+                   futures_eff_price  put_eff_price  collar_eff_price  rolling_eff_price  unhedged_eff_price
+scenario                                                                                                    
+Base Case                    $13,200        $13,944           $13,658            $12,950             $14,107
+Price Crash -20%             $12,537        $12,412           $12,480            $12,063             $12,470
+Severe Crash -40%            $11,546        $10,741           $10,903            $10,924             $10,225
+Rally +20%                   $14,829        $17,358           $15,182            $14,568             $17,521
+Sideways High Vol            $14,273        $15,915           $14,501            $13,759             $16,077
+Slow Grind -10%              $12,306        $12,091           $12,253            $12,081             $12,253
+
+  Protection Value by Scenario ($):
+                   futures_protection  put_protection  collar_protection  rolling_protection
+scenario                                                                                    
+Base Case                $-90,692,790    $-16,235,696       $-44,810,698       $-115,629,067
+Price Crash -20%           $6,678,938     $-5,756,410           $948,336        $-40,687,438
+Severe Crash -40%        $132,119,996     $51,611,315        $67,847,011         $69,952,846
+Rally +20%              $-269,167,308    $-16,235,696      $-233,810,066       $-295,255,360
+Sideways High Vol       $-180,407,906    $-16,235,696      $-157,645,220       $-231,811,777
+Slow Grind -10%            $5,306,461    $-16,235,696                 $0        $-17,224,405
+
+============================================================
+  Step 6: Monte Carlo VaR / CVaR
+============================================================
+
+  [futures]
+    Hedged margin:   $655.5M +/- $84.0M
+    VaR (95%):       $531.1M
+    CVaR:            $506.0M
+    Unhedged VaR:    $405.3M
+    VaR reduction:   -31.0%
+
+  [put]
+    Hedged margin:   $651.2M +/- $141.0M
+    VaR (95%):       $476.1M
+    CVaR:            $454.7M
+    Unhedged VaR:    $405.3M
+    VaR reduction:   -17.4%
+
+  [collar]
+    Hedged margin:   $653.0M +/- $114.8M
+    VaR (95%):       $492.3M
+    CVaR:            $470.9M
+    Unhedged VaR:    $405.3M
+    VaR reduction:   -21.5%
+
+  [rolling]
+    Hedged margin:   $657.2M +/- $70.7M
+    VaR (95%):       $550.5M
+    CVaR:            $528.6M
+    Unhedged VaR:    $405.3M
+    VaR reduction:   -35.8%
+
+
+============================================================
+  Step 7: Generate Visualizations
+============================================================
+
+
+── Generating Charts ──
+  [plot] Saved C:\Users\sunAr\Documents\sunArise\quant\commodity\energy\data\reports\forward_curve.png
+  [plot] Saved C:\Users\sunAr\Documents\sunArise\quant\commodity\energy\data\reports\hedge_ratio_by_tenor.png
+  [plot] Saved C:\Users\sunAr\Documents\sunArise\quant\commodity\energy\data\reports\effective_price.png
+  [plot] Saved C:\Users\sunAr\Documents\sunArise\quant\commodity\energy\data\reports\scenario_comparison.png
+  [plot] Saved C:\Users\sunAr\Documents\sunArise\quant\commodity\energy\data\reports\monte_carlo_var.png
+  [plot] Saved C:\Users\sunAr\Documents\sunArise\quant\commodity\energy\data\reports\collar_payoff.png
+  [plot] Saved C:\Users\sunAr\Documents\sunArise\quant\commodity\energy\data\reports\waterfall_futures.png
+  [plot] Saved C:\Users\sunAr\Documents\sunArise\quant\commodity\energy\data\reports\waterfall_put.png
+  [plot] Saved C:\Users\sunAr\Documents\sunArise\quant\commodity\energy\data\reports\waterfall_collar.png
+  [plot] Saved C:\Users\sunAr\Documents\sunArise\quant\commodity\energy\data\reports\waterfall_rolling.png
+  All charts saved to C:\Users\sunAr\Documents\sunArise\quant\commodity\energy\data\reports/
+
+============================================================
+  Step 8: Export Summary
+============================================================
+
+  Saved scenario results to C:\Users\sunAr\Documents\sunArise\quant\commodity\energy\data\reports\scenario_results.csv
+  Saved strategy comparison to C:\Users\sunAr\Documents\sunArise\quant\commodity\energy\data\reports\strategy_comparison.csv
+  Saved futures hedge book to C:\Users\sunAr\Documents\sunArise\quant\commodity\energy\data\reports\hedge_book_futures.csv
+  Saved put hedge book to C:\Users\sunAr\Documents\sunArise\quant\commodity\energy\data\reports\hedge_book_put.csv
+  Saved collar hedge book to C:\Users\sunAr\Documents\sunArise\quant\commodity\energy\data\reports\hedge_book_collar.csv
+  Saved rolling hedge book to C:\Users\sunAr\Documents\sunArise\quant\commodity\energy\data\reports\hedge_book_rolling.csv
+
+============================================================
+  Pipeline complete in 19.7s
+  All outputs in: C:\Users\sunAr\Documents\sunArise\quant\commodity\energy\data\reports/
+============================================================

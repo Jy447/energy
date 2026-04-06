@@ -1,0 +1,27 @@
+============================================================
+  COPPER MINE REAL OPTIONS VALUATION
+  Mine: 100 kt/year, 15 year life
+  Spot: $9,500/t | AISC: $6,300/t | Vol: 22%
+  Shutdown: $50M | Restart: $80M
+  Discount rate: 10% | Paths: 10,000
+  Run: 2026-03-29 21:07
+============================================================
+
+============================================================
+  Step 1: Simulate Price & Cost Paths
+============================================================
+
+  Paths: 10,000 x 180 steps (15 years)
+  Price range: $1,716 - $53,695
+  Mean terminal price: $9,055
+  Cost range: $3,512 - $8,992
+
+============================================================
+  Step 2: Run Valuations (NPV, Simple Option, LSMC)
+============================================================
+
+
+── Running Valuations ──
+
+  Static NPV:     $1,309M  ($873/t reserves)
+  Simple Option:  $1,884M  (+43.9% vs NPV)
